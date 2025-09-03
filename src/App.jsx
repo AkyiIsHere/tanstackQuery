@@ -7,6 +7,7 @@ const POSTS = [
 
 function App(){
 
+  // calling the same QueryClient we created on main
   const queryClient = useQueryClient();
 
   const postsQuery = useQuery({
@@ -16,11 +17,14 @@ function App(){
   })
 
   const newPostMutation = useMutation({
+    // mutation fun can only have one single value or obj argument
     mutationFn: (title)=>{
       return wait(1000).then(()=>{
         POSTS.push({id: crypto.randomUUID(), title})
       })
     },
+
+    // without this the mutation happen underly and the current state is not updated. That's why we need to invalidate or refetch the state to get the updated state
     onSuccess: ()=>{
       queryClient.invalidateQueries(["posts"])
     },
@@ -36,7 +40,7 @@ function App(){
       {postsQuery.data.map(post => {
         return <div key={post.id}>{post.title}</div>
       })}
-
+      {/* to disable the btn when mutating. and using mutate fun from useMutation() to called the mutation fun*/}
       <button disabled={newPostMutation.isPending} onClick={()=>{newPostMutation.mutate("New Post")}}>Add New Post</button>
     </div>
   )
