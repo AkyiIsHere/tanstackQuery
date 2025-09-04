@@ -5,7 +5,16 @@ import App from "./App.jsx";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient()
+
+// define the time need for the data to go stale
+// const queryClient = new QueryClient({
+//   defaultOptions: {
+//     queries: {
+//       staleTime: 1000 * 6 * 5 //ms
+//     }
+//   }
+// });
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
