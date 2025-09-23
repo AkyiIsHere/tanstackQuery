@@ -2,6 +2,7 @@ import { useState } from "react";
 import PostList1 from "./PostList1";
 import PostList2 from "./PostList2";
 import Post from "./Post";
+import CreatePost from "./CreatePost";
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState(<PostList1 />);
@@ -13,8 +14,11 @@ export default function App() {
       <button onClick={() => setCurrentPage(<PostList2 />)}>
         Posts List 2
       </button>
-      <button onClick={() => setCurrentPage(<Post id={1} />)}>
+      <button onClick={() => setCurrentPage(<Post id={2} />)}>
         First Post
+      </button>
+      <button onClick={() => setCurrentPage(<CreatePost setCurrentPage={setCurrentPage}/>)}>
+        New Post
       </button>
       <br />
       {currentPage}
