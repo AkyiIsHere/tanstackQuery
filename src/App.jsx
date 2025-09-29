@@ -5,9 +5,20 @@ import Post from "./Post";
 import CreatePost from "./CreatePost";
 import PostListPaginated from "./PostListPaginated";
 import PostListInfinite from "./PostListInfinite";
+import { useQueryClient } from "@tanstack/react-query";
+import { getPost } from "./api/posts";
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState(<PostList1 />);
+  const queryClient = useQueryClient()
+
+  function onHoverPostOneLink(){
+    queryClient.prefetchQuery({
+      queryKey: ["posts", 1],
+      queryFn: () => getPost(1),
+    })
+  }
+
   return (
     <div>
       <button onClick={() => setCurrentPage(<PostList1 />)}>
@@ -16,7 +27,7 @@ export default function App() {
       <button onClick={() => setCurrentPage(<PostList2 />)}>
         Posts List 2
       </button>
-      <button onClick={() => setCurrentPage(<Post id={2} />)}>
+      <button onMouseEnter={onHoverPostOneLink} onClick={() => setCurrentPage(<Post id={2} />)}>
         First Post
       </button>
       <button onClick={() => setCurrentPage(<CreatePost setCurrentPage={setCurrentPage}/>)}>

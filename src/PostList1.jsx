@@ -7,6 +7,7 @@ export default function PostList1() {
     queryFn: getPosts,
     // staleTime: 3000
     // refetchInterval: 1000
+    // initialData: [{ id: 1, title: "Initial Data"}],
   });
 
   //first time loading the page
